@@ -1,0 +1,19 @@
+services:
+  redish:
+    build: .
+    ports:
+      - "6379:6379"
+    volumes:
+      - redish-data:/data
+    command:
+      - redish
+      - --host
+      - 0.0.0.0
+      - --port
+      - "6379"
+      - --aof
+      - /data/redish.aof
+      - --fsync
+
+volumes:
+  redish-data:
